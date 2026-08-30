@@ -1,26 +1,515 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* -------------------------------------------------
+     MOLR BRAND
+  ------------------------------------------------- */
+
+  --molr-black: #0a0a0c;
+  --molr-black-soft: #111114;
+  --molr-graphite: #1a1a1f;
+
+  --molr-white: #fcfbf8;
+  --molr-paper: #f5f3ee;
+  --molr-paper-soft: #eeece6;
+
+  --molr-gold: #c7a56b;
+  --molr-gold-light: #dec79f;
+  --molr-gold-dark: #987747;
+
+  /* -------------------------------------------------
+     SHADCN / SEMANTIC TOKENS
+  ------------------------------------------------- */
+
+  --background: var(--molr-paper);
+  --foreground: var(--molr-black);
+
+  --card: rgba(255, 255, 255, 0.72);
+  --card-foreground: var(--molr-black);
+
+  --popover: rgba(255, 255, 255, 0.9);
+  --popover-foreground: var(--molr-black);
+
+  --primary: var(--molr-black);
+  --primary-foreground: var(--molr-white);
+
+  --secondary: var(--molr-paper-soft);
+  --secondary-foreground: var(--molr-black);
+
+  --muted: #e9e6df;
+  --muted-foreground: #716f69;
+
+  --accent: var(--molr-gold);
+  --accent-foreground: var(--molr-black);
+
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+
+  --border: rgba(20, 20, 24, 0.1);
+  --input: rgba(20, 20, 24, 0.12);
+  --ring: var(--molr-gold);
+
+  /* -------------------------------------------------
+     RADIUS
+  ------------------------------------------------- */
+
+  --radius: 1rem;
+
+  /* -------------------------------------------------
+     GLASS
+  ------------------------------------------------- */
+
+  --glass-light-bg: rgba(255, 255, 255, 0.62);
+  --glass-light-border: rgba(255, 255, 255, 0.58);
+
+  --glass-dark-bg: rgba(255, 255, 255, 0.08);
+  --glass-dark-border: rgba(255, 255, 255, 0.14);
 }
 
 @theme inline {
+  --font-sans: "Vazirmatn", system-ui, sans-serif;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 0.375rem);
+  --radius-md: calc(var(--radius) - 0.125rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.375rem);
+  --radius-2xl: calc(var(--radius) + 0.75rem);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* -------------------------------------------------
+   RESET
+------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+  background: var(--background);
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  margin: 0;
+
+  background:
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(199, 165, 107, 0.08),
+      transparent 28rem
+    ),
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(255, 255, 255, 0.7),
+      transparent 24rem
+    ),
+    var(--background);
+
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+  font-family:
+    "Vazirmatn",
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Tahoma,
+    Arial,
+    sans-serif;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(199, 165, 107, 0.25);
+  color: var(--molr-black);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+/* -------------------------------------------------
+   ACCESSIBILITY
+------------------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--molr-gold);
+  outline-offset: 3px;
+}
+
+/* -------------------------------------------------
+   MOBILE SAFE AREA
+------------------------------------------------- */
+
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.safe-x {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* -------------------------------------------------
+   GLASS SYSTEM
+------------------------------------------------- */
+
+.glass {
+  background: var(--glass-light-bg);
+  border: 1px solid var(--glass-light-border);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+.glass-soft {
+  background: rgba(255, 255, 255, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.glass-dark {
+  background: var(--glass-dark-bg);
+  border: 1px solid var(--glass-dark-border);
+
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+}
+
+.glass-dark-strong {
+  background: rgba(10, 10, 12, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  -webkit-backdrop-filter: blur(28px);
+  backdrop-filter: blur(28px);
+}
+
+/* -------------------------------------------------
+   CONTAINERS
+------------------------------------------------- */
+
+.molr-container {
+  width: min(100% - 1.5rem, 1280px);
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .molr-container {
+    width: min(100% - 3rem, 1280px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .molr-container {
+    width: min(100% - 4rem, 1280px);
+  }
+}
+
+/* -------------------------------------------------
+   TYPOGRAPHY HELPERS
+------------------------------------------------- */
+
+.molr-display {
+  font-size: clamp(2.75rem, 9vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+
+.molr-heading {
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+
+.molr-body {
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.molr-eyebrow {
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+}
+
+/* -------------------------------------------------
+   BUTTON / INTERACTION FEEL
+------------------------------------------------- */
+
+.molr-interactive {
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.molr-interactive:active {
+  transform: scale(0.98);
+}
+
+/* -------------------------------------------------
+   SCROLLBAR
+------------------------------------------------- */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(20, 20, 24, 0.2) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(20, 20, 24, 0.18);
+  border-radius: 999px;
+}
+
+/* -------------------------------------------------
+   REDUCED MOTION
+------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* -------------------------------------------------
+   HOME MICRO INTERACTIONS
+------------------------------------------------- */
+
+@keyframes molr-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.molr-fade-up {
+  animation: molr-fade-up 700ms ease both;
+}
+
+@media (max-width: 639px) {
+  .molr-container {
+    width: calc(100% - 1.5rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .molr-fade-up {
+    animation: none;
+  }
+}
+/* =================================================
+   MOLR HOMEPAGE MOTION SYSTEM
+================================================= */
+
+.molr-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.molr-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero entrance */
+
+@keyframes molr-hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes molr-hero-image {
+  from {
+    opacity: 0;
+    transform: scale(1.045);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.molr-hero-reveal {
+  animation:
+    molr-hero-rise 850ms
+      cubic-bezier(0.22, 1, 0.36, 1)
+      120ms both;
+}
+
+.molr-hero-title {
+  animation:
+    molr-hero-rise 1000ms
+      cubic-bezier(0.22, 1, 0.36, 1)
+      220ms both;
+}
+
+.molr-hero-copy {
+  animation:
+    molr-hero-rise 900ms
+      cubic-bezier(0.22, 1, 0.36, 1)
+      340ms both;
+}
+
+.molr-hero-actions {
+  animation:
+    molr-hero-rise 900ms
+      cubic-bezier(0.22, 1, 0.36, 1)
+      440ms both;
+}
+
+.molr-hero-meta {
+  animation:
+    molr-hero-rise 900ms
+      cubic-bezier(0.22, 1, 0.36, 1)
+      520ms both;
+}
+
+/* Typography */
+
+.molr-section-title {
+  font-size: clamp(2.7rem, 8vw, 6rem);
+  line-height: 0.96;
+  letter-spacing: -0.055em;
+  font-weight: 700;
+}
+
+.molr-eyebrow {
+  font-size: 0.65rem;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+}
+
+/* Mobile tuning */
+
+@media (max-width: 639px) {
+  .molr-section-title {
+    font-size: clamp(2.55rem, 13vw, 4.25rem);
+  }
+
+  .molr-reveal {
+    transform: translateY(20px);
+  }
+}
+
+/* Reduce motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .molr-reveal,
+  .molr-hero-reveal,
+  .molr-hero-title,
+  .molr-hero-copy,
+  .molr-hero-actions,
+  .molr-hero-meta {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

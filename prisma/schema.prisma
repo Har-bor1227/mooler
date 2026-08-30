@@ -1,0 +1,123 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum BookingStatus {
+  PENDING_PAYMENT
+  PAYMENT_REVIEW
+  CONFIRMED
+  REJECTED
+  CANCELLED
+  COMPLETED
+}
+
+enum PaymentStatus {
+  PENDING
+  UNDER_REVIEW
+  VERIFIED
+  REJECTED
+}
+
+enum Weekday {
+  SATURDAY
+  SUNDAY
+  MONDAY
+  TUESDAY
+  WEDNESDAY
+  THURSDAY
+  FRIDAY
+}
+
+model BookingSettings {
+  id                         Int      @id @default(autoincrement())
+  bookingWindowDays          Int      @default(7)
+  appointmentDurationMinutes Int      @default(30)
+  defaultPriceTomans         Int      @default(0)
+  salonName                  String   @default("مولر")
+  salonPhone                 String?
+  updatedAt                  DateTime @updatedAt
+  createdAt                  DateTime @default(now())
+}
+
+model WorkingDay {
+  id        Int      @id @default(autoincrement())
+  weekday   Weekday  @unique
+  enabled   Boolean  @default(true)
+  startTime String
+  endTime   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model BlockedDate {
+  id        Int      @id @default(autoincrement())
+  date      DateTime @db.Date
+  reason    String?
+  createdAt DateTime @default(now())
+
+  @@unique([date])
+  @@index([date])
+}
+
+model PaymentCard {
+  id           Int      @id @default(autoincrement())
+  title        String
+  cardNumber   String
+  holderName   String?
+  bankName     String?
+  isActive     Boolean  @default(true)
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  payments Payment[]
+
+  @@index([isActive, displayOrder])
+}
+
+model Booking {
+  id                Int           @id @default(autoincrement())
+  bookingDate       DateTime      @db.Date
+  startTime         String
+  endTime           String
+  slotKey           String
+  customerFirstName String
+  customerLastName  String
+  phone             String
+  priceTomans       Int
+  status            BookingStatus @default(PAYMENT_REVIEW)
+  notes             String?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  payment Payment?
+
+  @@unique([slotKey])
+  @@index([bookingDate])
+  @@index([bookingDate, startTime])
+  @@index([phone])
+  @@index([status])
+}
+
+model Payment {
+  id            Int           @id @default(autoincrement())
+  bookingId     Int           @unique
+  paymentCardId Int?
+  amountTomans  Int
+  trackingCode  String
+  status        PaymentStatus @default(UNDER_REVIEW)
+  reviewedAt    DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  booking     Booking      @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  paymentCard PaymentCard? @relation(fields: [paymentCardId], references: [id], onDelete: SetNull)
+
+  @@index([status])
+  @@index([trackingCode])
+}
